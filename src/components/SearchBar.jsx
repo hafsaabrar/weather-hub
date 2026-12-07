@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 
-const SearchBar = ({ fetchWeather }) => {
-  const [city, setCity] = useState('');
+const SearchBar = ({ onSearch }) => {
+  const [input, setInput] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!city.trim()) return;
-    fetchWeather(city);
-    setCity('');
+    if (input.trim()) {
+      onSearch(input.trim());
+      setInput('');
+    }
   };
 
   return (
@@ -16,12 +17,10 @@ const SearchBar = ({ fetchWeather }) => {
         type="text"
         className="search-input"
         placeholder="Enter city name..."
-        value={city}
-        onChange={(e) => setCity(e.target.value)}
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
       />
-      <button type="submit" className="search-btn">
-        Search
-      </button>
+      <button type="submit" className="search-btn">Search</button>
     </form>
   );
 };
