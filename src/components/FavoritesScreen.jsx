@@ -1,19 +1,34 @@
 import React from 'react';
 
-const FavoriteScreen = ({ favorites, onSelectCity }) => {
+const FavoritesScreen = ({ favorites, onSelectCity, onRemoveCity }) => {
   return (
     <div className="favorites-screen">
       <h3 className="forecast-title">Saved Cities</h3>
+
       {favorites.length === 0 ? (
-        <p className="status-msg">no saved city.</p>
+        <p className="status-msg">No saved cities yet.</p>
       ) : (
         <div className="favorites-list">
-          {favorites.map((city, index) => (
-            <div key={index} className="favorite-item">
-              <span>{city}</span>
-              <button className="view-btn" onClick={() => onSelectCity(city)}>
-                View Weather
-              </button>
+          {favorites.map((cityName) => (
+            <div key={cityName} className="favorite-item">
+              <span>{cityName}</span>
+              <div className="fav-item-actions">
+                <button
+                  type="button"
+                  className="view-btn"
+                  onClick={() => onSelectCity(cityName)}
+                >
+                  Open
+                </button>
+                <button
+                  type="button"
+                  className="remove-fav-btn"
+                  onClick={() => onRemoveCity(cityName)}
+                  aria-label={`Remove ${cityName}`}
+                >
+                  ✕
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -22,4 +37,4 @@ const FavoriteScreen = ({ favorites, onSelectCity }) => {
   );
 };
 
-export default FavoriteScreen;
+export default FavoritesScreen;

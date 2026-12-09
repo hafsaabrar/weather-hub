@@ -8,6 +8,7 @@ html,
 body {
   width: 100%;
   overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .app-wrapper {
@@ -18,9 +19,8 @@ body {
   justify-content: center;
   align-items: center;
   background-color: #f1f5f9;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   padding: 16px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .app-wrapper.dark-mode {
@@ -29,30 +29,31 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 440px;
+  max-width: 450px;
   background: #ffffff;
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.3s ease, padding 0.25s ease;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
 }
 
 .app-wrapper.dark-mode .app-container {
   background: #1e293b;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  border-color: #334155;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
 .app-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .app-title {
   color: #0f172a;
-  font-size: clamp(20px, 5vw, 24px);
+  font-size: clamp(20px, 5vw, 23px);
   font-weight: 700;
 }
 
@@ -60,39 +61,49 @@ body {
   color: #f8fafc;
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.unit-btn,
 .theme-toggle-btn {
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
-  padding: 7px 13px;
-  border-radius: 20px;
+  padding: 6px 11px;
+  border-radius: 16px;
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
   color: #334155;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
+.app-wrapper.dark-mode .unit-btn,
 .app-wrapper.dark-mode .theme-toggle-btn {
   background: #334155;
   border-color: #475569;
   color: #f8fafc;
 }
 
+.search-section {
+  margin-bottom: 16px;
+}
+
 .search-form {
   display: flex;
   gap: 8px;
-  margin-bottom: 18px;
   width: 100%;
 }
 
 .search-input {
   flex: 1;
   min-width: 0;
-  padding: 10px 14px;
+  padding: 10px 13px;
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 13.5px;
   outline: none;
   background: #ffffff;
   color: #0f172a;
@@ -105,16 +116,54 @@ body {
 }
 
 .search-btn {
-  padding: 10px 16px;
+  padding: 10px 15px;
   background-color: #2563eb;
-  color: white;
+  color: #ffffff;
   border: none;
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 14px;
-  white-space: nowrap;
-  flex-shrink: 0;
+  font-size: 13.5px;
+}
+
+.search-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.quick-cities {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+
+.quick-city-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.quick-city-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.app-wrapper.dark-mode .quick-city-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.app-wrapper.dark-mode .quick-city-btn.active {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: #ffffff;
 }
 
 .nav-tabs {
@@ -122,7 +171,7 @@ body {
   background-color: #f1f5f9;
   padding: 4px;
   border-radius: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   gap: 4px;
 }
 
@@ -134,11 +183,11 @@ body {
   flex: 1;
   background: transparent;
   border: none;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #64748b;
   cursor: pointer;
-  padding: 9px 4px;
+  padding: 8px 6px;
   border-radius: 8px;
   white-space: nowrap;
 }
@@ -146,7 +195,7 @@ body {
 .tab-btn.active {
   color: #2563eb;
   background-color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .app-wrapper.dark-mode .tab-btn.active {
@@ -157,7 +206,7 @@ body {
 .weather-card {
   background-color: #f8fafc;
   border-radius: 14px;
-  padding: 20px;
+  padding: 18px;
   border: 1px solid #e2e8f0;
 }
 
@@ -169,33 +218,47 @@ body {
 .card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  margin-bottom: 8px;
 }
 
 .city-name {
   color: #1e293b;
   font-size: clamp(16px, 4.2vw, 18px);
   font-weight: 700;
-  word-break: break-word;
 }
 
 .app-wrapper.dark-mode .city-name {
   color: #f8fafc;
 }
 
+.weather-desc {
+  text-transform: capitalize;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.app-wrapper.dark-mode .weather-desc {
+  color: #94a3b8;
+}
+
 .fav-btn {
   background: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 20px;
-  padding: 5px 12px;
+  border-radius: 18px;
+  padding: 5px 11px;
   font-size: 12px;
   cursor: pointer;
   color: #475569;
   font-weight: 600;
   white-space: nowrap;
-  flex-shrink: 0;
+}
+
+.fav-btn.saved {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
 }
 
 .app-wrapper.dark-mode .fav-btn {
@@ -209,16 +272,16 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 10px 0;
+  margin: 14px 0 18px;
 }
 
 .weather-icon {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
 }
 
 .temp {
-  font-size: clamp(34px, 9vw, 44px);
+  font-size: clamp(34px, 9vw, 42px);
   color: #0f172a;
   font-weight: 800;
 }
@@ -227,20 +290,12 @@ body {
   color: #f8fafc;
 }
 
-.weather-desc {
-  text-transform: capitalize;
-  color: #64748b;
-  font-size: 14px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
 .weather-details {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
   background: #ffffff;
-  padding: 14px 10px;
+  padding: 12px 8px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
 }
@@ -260,7 +315,7 @@ body {
 .detail-label {
   font-size: 11px;
   color: #64748b;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .detail-value {
@@ -275,7 +330,7 @@ body {
 
 .forecast-title {
   color: #334155;
-  font-size: 15px;
+  font-size: 14.5px;
   margin-bottom: 12px;
 }
 
@@ -310,15 +365,14 @@ body {
 }
 
 .forecast-date {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  min-width: 82px;
+  min-width: 80px;
 }
 
 .forecast-icon {
   width: 32px;
   height: 32px;
-  flex-shrink: 0;
 }
 
 .forecast-desc {
@@ -333,34 +387,46 @@ body {
 
 .forecast-temp {
   font-weight: 700;
-  font-size: 14px;
-  white-space: nowrap;
+  font-size: 13.5px;
 }
 
 .favorite-item span {
   font-weight: 600;
-  font-size: 14px;
-  word-break: break-word;
+  font-size: 13.5px;
+}
+
+.fav-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .view-btn {
   background: #2563eb;
-  color: white;
+  color: #ffffff;
   border: none;
-  padding: 7px 12px;
+  padding: 6px 11px;
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
+}
+
+.remove-fav-btn {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #ef4444;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  cursor: pointer;
 }
 
 .status-msg {
   color: #64748b;
-  font-size: 14px;
+  font-size: 13.5px;
   text-align: center;
-  margin: 15px 0;
+  margin: 14px 0;
 }
 
 .error-msg {
@@ -374,50 +440,9 @@ body {
   margin-bottom: 12px;
 }
 
-/* Tablet & Desktop */
-@media (min-width: 768px) {
-  .app-wrapper {
-    padding: 32px;
-  }
-
-  .app-container {
-    max-width: 480px;
-    padding: 28px;
-  }
-}
-
-/* Mobile Screens */
 @media (max-width: 480px) {
-  .app-wrapper {
-    padding: 12px;
-    align-items: flex-start;
-    padding-top: 20px;
-  }
-
   .app-container {
-    padding: 18px 16px;
-    border-radius: 16px;
-  }
-
-  .weather-card {
     padding: 16px;
-  }
-
-  .forecast-date {
-    min-width: 74px;
-    font-size: 12px;
-  }
-}
-
-/* Extra Small Screens (360px & below) */
-@media (max-width: 360px) {
-  .search-form {
-    flex-direction: column;
-  }
-
-  .search-btn {
-    width: 100%;
-    padding: 10px;
   }
 
   .weather-details {
@@ -429,13 +454,5 @@ body {
     flex-direction: row;
     justify-content: space-between;
     padding: 4px 6px;
-  }
-
-  .detail-label {
-    margin-bottom: 0;
-  }
-
-  .forecast-desc {
-    display: none;
   }
 }
